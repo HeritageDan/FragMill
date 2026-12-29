@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { db, getOrganisationProfile, getSettings } from '../../db';
 import type {
@@ -518,7 +519,7 @@ export const StudyReportEditorView: React.FC<Props> = ({
   };
 
   const handleDeleteStudy = async () => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       lang === 'fr'
         ? `Êtes-vous sûr de vouloir supprimer définitivement le rapport d’étude "${study.reportNumber || study.title}" ? Cette action est irréversible.`
         : `Are you sure you want to permanently delete study report "${study.reportNumber || study.title}"? This action cannot be undone.`

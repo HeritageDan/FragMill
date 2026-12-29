@@ -98,8 +98,8 @@ $$P(x) = \frac{1}{1 + \left(\frac{\ln(x_{\max}/x)}{\ln(x_{\max}/x_{50})}\right)^
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/frageo-suite.git
-cd frageo-suite
+git clone https://github.com/HeritageDan/FragMill.git
+cd FragMill
 
 # Install dependencies
 npm install

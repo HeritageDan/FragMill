@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect } from 'react';
 import { db, getOrganisationProfile } from '../../db';
 import type { GeoLabClient, GeoLabProject, GeoLabSample, GeoLabAnalysis, OrganisationProfile } from '../../types/geolab';
@@ -184,7 +185,7 @@ export const ProjectSampleView: React.FC<Props> = ({
   };
 
   const handleDeleteProject = async (projectId: string, projectName: string) => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       language === 'fr'
         ? `Êtes-vous sûr de vouloir supprimer définitivement le projet "${projectName}" ?\n\nAttention : cette action supprimera également tous les échantillons du projet, tous les essais en laboratoire et tous les rapports d'étude associés. Cette action est irréversible.`
         : `Are you sure you want to permanently delete project "${projectName}"?\n\nWarning: this action will also delete all associated samples, lab tests, and study reports. This action cannot be undone.`
@@ -219,7 +220,7 @@ export const ProjectSampleView: React.FC<Props> = ({
   };
 
   const handleDeleteSample = async (sampleId: string, sampleCode: string) => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       language === 'fr'
         ? `Êtes-vous sûr de vouloir supprimer définitivement l'échantillon "${sampleCode}" ainsi que tous les essais en laboratoire associés ? Cette action est irréversible.`
         : `Are you sure you want to permanently delete sample "${sampleCode}" and all its associated lab tests? This action cannot be undone.`
@@ -236,7 +237,7 @@ export const ProjectSampleView: React.FC<Props> = ({
   };
 
   const handleDeleteAnalysis = async (analysisId: string, reportNumber: string) => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       language === 'fr'
         ? `Êtes-vous sûr de vouloir supprimer définitivement l'essai "${reportNumber}" ? Cette action est irréversible.`
         : `Are you sure you want to permanently delete test "${reportNumber}"? This action cannot be undone.`

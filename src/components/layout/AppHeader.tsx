@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React from 'react';
 import type { AppSettings, Project, Blast } from '../../types';
 import {
@@ -105,11 +106,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-black text-base tracking-tight text-white">FRAGEO SUITE</span>
-              <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
+              <span className="hidden sm:inline text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
                 Blast-to-Mill & Lab
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-medium">
+            <p className="hidden sm:block text-[10px] text-slate-400 font-medium">
               {currentProject?.name || 'Artisanal & Small-Scale Mining Fragmentation Lab'}
             </p>
           </div>
@@ -142,7 +143,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         </div>
 
         {/* Global Controls: Mode Toggle, Theme, Language, Blast Selector */}
-        <div className="flex items-center flex-wrap gap-2 text-xs">
+        <div className="flex items-center gap-2 text-xs flex-wrap w-full sm:w-auto">
           {/* Mode Switcher */}
           <button
             onClick={toggleMode}
@@ -181,12 +182,12 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               </select>
               {onDeleteBlast && (
                 <button
-                  onClick={() => {
+                  onClick={async () => {
                     const currentB = blasts.find((b) => b.id === activeBlastId);
                     const confirmMsg = isFrench
                       ? `Êtes-vous sûr de vouloir supprimer définitivement le tir ${currentB?.blastId || ''} ainsi que toutes ses photos et données associées ?`
                       : `Are you sure you want to permanently delete blast ${currentB?.blastId || ''} and all its associated photos and data?`;
-                    if (window.confirm(confirmMsg)) {
+                    if (await confirmDialog(confirmMsg)) {
                       onDeleteBlast(activeBlastId);
                     }
                   }}

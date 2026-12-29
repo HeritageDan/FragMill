@@ -133,8 +133,8 @@ export const ActiveBlastBanner: React.FC<ActiveBlastBannerProps> = ({
         </div>
 
         {/* Right Side: Blast Switcher & Quick Navigation */}
-        <div className="flex flex-wrap items-center gap-2 self-start lg:self-center shrink-0">
-          <div className="flex items-center gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl p-1 shadow-inner">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:self-center">
+          <div className="flex items-center gap-1 bg-slate-800/90 border border-slate-700/80 rounded-xl p-1 shadow-inner w-full sm:w-auto">
             {/* Previous Blast Button */}
             <button
               onClick={handlePrev}
@@ -147,7 +147,7 @@ export const ActiveBlastBanner: React.FC<ActiveBlastBannerProps> = ({
             </button>
 
             {/* Blast Selector Dropdown */}
-            <div className="flex items-center gap-1.5 px-2">
+            <div className="flex flex-1 min-w-0 items-center gap-1.5 px-2">
               <Sliders className="w-3.5 h-3.5 text-blue-400 shrink-0" />
               <label htmlFor="active-blast-select" className="sr-only">
                 {isFrench ? 'Sélectionner le tir actif' : 'Select active blast'}
@@ -156,7 +156,7 @@ export const ActiveBlastBanner: React.FC<ActiveBlastBannerProps> = ({
                 id="active-blast-select"
                 value={activeBlastId}
                 onChange={(e) => onSelectBlast(e.target.value)}
-                className="bg-transparent text-white font-bold text-xs focus:outline-hidden cursor-pointer py-1 pr-1"
+                className="w-full min-w-0 bg-transparent text-white font-bold text-xs focus:outline-hidden cursor-pointer py-1 pr-1"
               >
                 {blasts.map((b) => (
                   <option key={b.id} value={b.id} className="bg-slate-900 text-white font-medium">

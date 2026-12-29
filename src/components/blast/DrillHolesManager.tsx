@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useRef, useMemo } from 'react';
 import type { Blast, DetailedDrillHole } from '../../types';
 import {
@@ -171,11 +172,11 @@ export const DrillHolesManager: React.FC<DrillHolesManagerProps> = ({
   };
 
   // Delete Hole
-  const handleDeleteHole = (holeId: string) => {
+  const handleDeleteHole = async (holeId: string) => {
     const confirmMsg = isFrench
       ? `Supprimer définitivement le trou ${holeId} ?`
       : `Permanently delete hole ${holeId}?`;
-    if (!window.confirm(confirmMsg)) return;
+    if (!await confirmDialog(confirmMsg)) return;
 
     const remaining = holes.filter((h) => h.holeId !== holeId);
     const updatedBlast = syncBlastWithDrillHoles(blast, remaining);

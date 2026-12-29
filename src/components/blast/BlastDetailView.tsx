@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type {
   Blast,
@@ -1181,11 +1182,11 @@ export const BlastDetailView: React.FC<BlastDetailViewProps> = ({
 
           {onDeleteBlast && (
             <button
-              onClick={() => {
+              onClick={async () => {
                 const confirmMsg = lang === 'fr'
                   ? `Êtes-vous sûr de vouloir supprimer définitivement le tir ${blast.blastId} ainsi que toutes ses photos, analyses et données associées ?`
                   : `Are you sure you want to permanently delete blast ${blast.blastId} and all associated photos, runs, and data?`;
-                if (window.confirm(confirmMsg)) {
+                if (await confirmDialog(confirmMsg)) {
                   onDeleteBlast(blast.id);
                 }
               }}
@@ -1365,12 +1366,12 @@ export const BlastDetailView: React.FC<BlastDetailViewProps> = ({
                     </div>
                     {onDeleteImage && (
                       <button
-                        onClick={(e) => {
+                        onClick={async (e) => {
                           e.stopPropagation();
                           const confirmMsg = lang === 'fr'
                             ? `Supprimer définitivement la photo #${idx + 1} (${img.filename}) ainsi que ses analyses de segmentation ?`
                             : `Permanently delete photo #${idx + 1} (${img.filename}) and its segmentation runs?`;
-                          if (window.confirm(confirmMsg)) {
+                          if (await confirmDialog(confirmMsg)) {
                             onDeleteImage(img.id);
                             if (selectedImage?.id === img.id) {
                               const remaining = blast.images.filter((i) => i.id !== img.id);

@@ -1,10 +1,21 @@
+import fs from 'node:fs';
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    {
+      name: 'precache-assets',
+      writeBundle(options, bundle) {
+        const sw = `${options.dir}/sw.js`;
+        if (!fs.existsSync(sw)) return;
+        const list = Object.keys(bundle).filter((f) => f.startsWith('assets/')).map((f) => `'/${f}',`).join('');
+        const version = Object.keys(bundle).join('').split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0);
+        fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace('/*BUILD_ASSETS*/', list).replace('frageo-suite-v1', `frageo-${version}`));
+      },
+    },react(), tailwindcss()],
   server: {
     host: '0.0.0.0',
     port: parseInt(process.env.PORT || '3000', 10),

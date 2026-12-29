@@ -252,7 +252,7 @@ export const FieldWizard: React.FC<FieldWizardProps> = ({
                   step >= s.num ? 'bg-blue-500' : 'bg-slate-700'
                 }`}
               />
-              <span className="text-[11px] font-semibold truncate max-w-full">{s.label}</span>
+              <span className="hidden sm:block text-[11px] font-semibold truncate max-w-full">{s.label}</span>
             </div>
           ))}
         </div>

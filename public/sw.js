@@ -5,7 +5,8 @@ const PRECACHE_URLS = [
   '/index.html',
   '/favicon.svg',
   '/icons.svg',
-  '/manifest.webmanifest'
+  '/manifest.webmanifest',
+  /*BUILD_ASSETS*/
 ];
 
 // Install: precache application shell

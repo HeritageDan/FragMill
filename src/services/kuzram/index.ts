@@ -418,6 +418,21 @@ export function runBayesianCalibration(
 }
 
 // Blast Advisor Search & Tornado Sensitivity
+/** Charge and stemming for one hole (ANFO, 850 kg/m3). Used by the optimiser and the drill plan. */
+export function holeLoad(p: BlastParameters, burden: number, spacing: number, powderFactor: number) {
+  const kgPerM = Math.PI * Math.pow(p.holeDiameter / 2000, 2) * 850;
+  const depthM = p.benchHeight + (p.subdrill ?? 1);
+  const chargeKg = powderFactor * burden * spacing * p.benchHeight;
+  return { depthM, chargeKg, stemmingM: depthM - chargeKg / kgPerM };
+}
+
+/** Keeps charge length consistent with stemming (charge above grade = bench height - stemming). */
+export function withStemming(p: BlastParameters, stemming: number): BlastParameters {
+  const L = Math.max(0.1, p.benchHeight - stemming);
+  const bottom = Math.min(p.bottomChargeLength ?? 0, L);
+  return { ...p, stemmingLength: stemming, bottomChargeLength: bottom, columnChargeLength: L - bottom };
+}
+
 export function runBlastAdvisor(
   currentParams: BlastParameters,
   rockMass: RockMass,
@@ -427,40 +442,32 @@ export function runBlastAdvisor(
   const currentResult = computeKuzRam(currentParams, rockMass, calibratedRockFactorA);
   const targetP80 = target.targetP80Mm;
 
-  // Grid search to optimize Burden, Spacing, Stemming, and Powder Factor
+  // Grid search over burden, spacing and powder factor. Every candidate must be loadable.
+  const { bounds } = target;
   let bestP80 = currentResult.p80Mm;
-  let bestDiff = Math.abs(currentResult.p80Mm - targetP80);
+  let bestDiff = Infinity;
   let bestB = currentParams.burden;
   let bestS = currentParams.spacing;
   let bestT = currentParams.stemmingLength;
-  let bestK = currentParams.chargePerHole / (currentParams.burden * currentParams.spacing * currentParams.benchHeight);
-
-  // Search within bounds
-  for (let b = target.bounds.minBurden; b <= target.bounds.maxBurden; b += 0.2) {
-    for (let s = target.bounds.minSpacing; s <= target.bounds.maxSpacing; s += 0.2) {
-      for (let t = target.bounds.minStemming; t <= target.bounds.maxStemming; t += 0.2) {
-        // Derive charge per hole from powder factor and geometry
-        const holeVol = b * s * currentParams.benchHeight;
-        const q = Math.max(5, bestK * holeVol);
-        const testParams: BlastParameters = {
-          ...currentParams,
-          burden: Number(b.toFixed(2)),
-          spacing: Number(s.toFixed(2)),
-          stemmingLength: Number(t.toFixed(2)),
-          chargePerHole: Number(q.toFixed(1)),
-        };
-        const res = computeKuzRam(testParams, rockMass, calibratedRockFactorA);
-        const diff = Math.abs(res.p80Mm - targetP80);
+  let bestK = currentParams.chargePerHole / (bestB * bestS * currentParams.benchHeight);
+  for (let b = bounds.minBurden; b <= bounds.maxBurden + 1e-9; b += 0.1) {
+    for (let s = bounds.minSpacing; s <= bounds.maxSpacing + 1e-9; s += 0.1) {
+      if (s / b < 1 || s / b > 1.5) continue;
+      for (let k = bounds.minPowderFactor; k <= bounds.maxPowderFactor + 1e-9; k += 0.01) {
+        const load = holeLoad(currentParams, b, s, k);
+        if (load.stemmingM < bounds.minStemming || load.stemmingM > bounds.maxStemming) continue;
+        const p80 = computeKuzRam(
+          withStemming({ ...currentParams, burden: b, spacing: s, chargePerHole: load.chargeKg }, load.stemmingM),
+          rockMass, calibratedRockFactorA
+        ).p80Mm;
+        const diff = Math.abs(p80 - target.targetP80Mm);
         if (diff < bestDiff) {
-          bestDiff = diff;
-          bestP80 = res.p80Mm;
-          bestB = b;
-          bestS = s;
-          bestT = t;
+          bestDiff = diff; bestP80 = p80; bestB = b; bestS = s; bestK = k; bestT = load.stemmingM;
         }
       }
     }
   }
+  const achievable = bestDiff <= target.targetP80Mm * 0.1;
 
   // Tornado sensitivity analysis (impact of +15% and -15% parameter changes)
   const evalP80With = (paramOverride: Partial<BlastParameters>) => {
@@ -468,6 +475,15 @@ export function runBlastAdvisor(
   };
 
   const baseP80 = currentResult.p80Mm;
+  const evalStemming = (factor: number) => {
+    const t = currentParams.stemmingLength;
+    const L0 = Math.max(0.1, currentParams.benchHeight - t);
+    const next = withStemming(currentParams, t * factor);
+    const L1 = Math.max(0.1, currentParams.benchHeight - t * factor);
+    const base = computeKuzRam(withStemming(currentParams, t), rockMass, calibratedRockFactorA).p80Mm;
+    const changed = computeKuzRam({ ...next, chargePerHole: currentParams.chargePerHole * (L1 / L0) }, rockMass, calibratedRockFactorA).p80Mm;
+    return baseP80 + changed - base;
+  };
   const sensitivity = [
     {
       parameter: 'Burden B (±15%)',
@@ -486,8 +502,8 @@ export function runBlastAdvisor(
     },
     {
       parameter: 'Stemming T (±15%)',
-      impactLowMm: Number((evalP80With({ stemmingLength: currentParams.stemmingLength * 0.85 }) - baseP80).toFixed(1)),
-      impactHighMm: Number((evalP80With({ stemmingLength: currentParams.stemmingLength * 1.15 }) - baseP80).toFixed(1)),
+      impactLowMm: Number((evalStemming(0.85) - baseP80).toFixed(1)),
+      impactHighMm: Number((evalStemming(1.15) - baseP80).toFixed(1)),
     },
   ];
 
@@ -496,6 +512,7 @@ export function runBlastAdvisor(
     recommendedSpacing: Number(bestS.toFixed(2)),
     recommendedStemming: Number(bestT.toFixed(2)),
     recommendedPowderFactor: Number(bestK.toFixed(2)),
+    achievable,
     predictedP80Mm: Number(bestP80.toFixed(1)),
     predictedP80CI: [Number((bestP80 * 0.91).toFixed(1)), Number((bestP80 * 1.09).toFixed(1))],
     sensitivity,

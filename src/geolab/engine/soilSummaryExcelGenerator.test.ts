@@ -309,12 +309,6 @@ describe('Soil Summary Excel Generator (Fiche Récapitulative des Sols)', () => 
     const zip = await JSZip.loadAsync(await blob.arrayBuffer());
     expect(zip.file('xl/charts/chart1.xml')).toBeDefined();
     expect(zip.file('xl/charts/chart2.xml')).toBeDefined();
-
-    const fs = await import('fs');
-    fs.writeFileSync(
-      'C:/Users/HP/.gemini/antigravity/brain/32fdb360-7213-4ada-8422-d613eb76333d/scratch/test_summary_only.xlsx',
-      Buffer.from(await blob.arrayBuffer())
-    );
   });
 
   it('generates multi-tab workbook containing synthesis sheet + individual detailed test sheets with native charts', async () => {
@@ -357,11 +351,6 @@ describe('Soil Summary Excel Generator (Fiche Récapitulative des Sols)', () => 
     expect(sheet1Xml).toContain('<mergeCell ref="A23:A41"/>');
 
     // Save test file to scratch for COM validation
-    const fs = await import('fs');
-    fs.writeFileSync(
-      'C:/Users/HP/.gemini/antigravity/brain/32fdb360-7213-4ada-8422-d613eb76333d/scratch/test_multi_tab_sample.xlsx',
-      Buffer.from(ab)
-    );
 
     // Also generate isolated 2-tab workbooks to test with Excel COM
     const bGranulo = await generateSoilSummaryExcelReport({
@@ -372,10 +361,6 @@ describe('Soil Summary Excel Generator (Fiche Récapitulative des Sols)', () => 
       analyses: [mockGrainSizeAnalysis],
       language: 'fr',
     });
-    fs.writeFileSync(
-      'C:/Users/HP/.gemini/antigravity/brain/32fdb360-7213-4ada-8422-d613eb76333d/scratch/test_tab_granulo.xlsx',
-      Buffer.from(await bGranulo.arrayBuffer())
-    );
 
     const bProctor = await generateSoilSummaryExcelReport({
       sample: mockSample,
@@ -385,10 +370,6 @@ describe('Soil Summary Excel Generator (Fiche Récapitulative des Sols)', () => 
       analyses: [mockProctorAnalysis],
       language: 'fr',
     });
-    fs.writeFileSync(
-      'C:/Users/HP/.gemini/antigravity/brain/32fdb360-7213-4ada-8422-d613eb76333d/scratch/test_tab_proctor.xlsx',
-      Buffer.from(await bProctor.arrayBuffer())
-    );
 
     const bWater = await generateSoilSummaryExcelReport({
       sample: mockSample,
@@ -398,9 +379,5 @@ describe('Soil Summary Excel Generator (Fiche Récapitulative des Sols)', () => 
       analyses: [mockWaterContentAnalysis],
       language: 'fr',
     });
-    fs.writeFileSync(
-      'C:/Users/HP/.gemini/antigravity/brain/32fdb360-7213-4ada-8422-d613eb76333d/scratch/test_tab_water.xlsx',
-      Buffer.from(await bWater.arrayBuffer())
-    );
   });
 });

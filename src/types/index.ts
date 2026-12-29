@@ -556,6 +556,7 @@ export interface BlastAdvisorRecommendation {
   recommendedSpacing: number;
   recommendedStemming: number;
   recommendedPowderFactor: number;
+  achievable?: boolean;
   predictedP80Mm: number;
   predictedP80CI: [number, number];
   sensitivity: {

@@ -14,7 +14,7 @@ import {
   PlusCircle,
   FileSpreadsheet,
   Building2,
-  ArrowRightLeft,
+  ArrowRightLeft, Compass,
   Sparkles,
   BookOpen,
 } from 'lucide-react';
@@ -63,19 +63,19 @@ export const GeoLabShell: React.FC<Props> = ({ language, onSwitchToFragMill }) =
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="geolab-root min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Top Application Bar */}
       <header className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex flex-wrap items-center justify-between gap-2 min-h-16 py-1">
             {/* Left: Brand & Module Switcher */}
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-black text-white text-base shadow">
-                  GL
+                  <Compass className="w-5 h-5" />
                 </div>
                 <div>
-                  <h1 className="text-base font-bold text-white leading-tight">Geolab</h1>
+                  <h1 className="text-base font-bold text-white leading-tight">FRAGEO · Geolab</h1>
                   <p className="text-[10px] text-blue-400 font-medium">
                     {language === 'fr' ? 'Laboratoire Géotechnique & Sols' : 'Geotechnical Soil Testing Lab'}
                   </p>
@@ -94,7 +94,7 @@ export const GeoLabShell: React.FC<Props> = ({ language, onSwitchToFragMill }) =
             </div>
 
             {/* GeoLab Sub-Nav Tabs */}
-            <nav className="flex items-center gap-1 overflow-x-auto py-2">
+            <nav className="flex items-center gap-1 overflow-x-auto py-2 max-w-full">
               <button
                 onClick={() => setActiveTab('clients')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${

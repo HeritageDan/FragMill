@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect } from 'react';
 import type { AppSettings } from '../../types';
 import { runCalibrationSelfTest, type SelfTestReport } from '../../services/selftest';
@@ -169,7 +170,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     const confirmMsg = lang === 'fr'
       ? 'Êtes-vous sûr de vouloir effacer définitivement tous les projets, tirs et photos de cet appareil ?'
       : 'Are you sure you want to permanently erase all FraGeo Suite projects, blasts, and images from this device?';
-    if (window.confirm(confirmMsg)) {
+    if (await confirmDialog(confirmMsg)) {
       await db.delete();
       window.location.reload();
     }

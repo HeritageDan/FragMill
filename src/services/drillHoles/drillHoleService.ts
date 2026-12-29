@@ -1,3 +1,4 @@
+import { holeLoad } from '../kuzram';
 // Drill Hole Data Management & Excel/CSV Parser Service for FragMill
 // Handles per-hole geometry, multi-deck charging, downhole conditions, coordinates, and synchronization.
 
@@ -850,7 +851,7 @@ export function mapRawRowsToDrillHoles(rows: Record<string, any>[], benchHeight:
       ) || 'Electronic i-kon III'
     ).trim();
 
-    const holeVol = burdenM * spacingM * benchHeight;
+    const holeVol = burdenM * spacingM * Math.max(0.1, depthM - subdrillM);
     const powderFactorKgPerM3 =
       holeVol > 0 ? parseFloat((totalChargeRaw / holeVol).toFixed(3)) : 0.4;
 
@@ -1131,12 +1132,10 @@ export function downloadOptimizedNextBlastExcel(
   const burden = rec.recommendedBurden;
   const spacing = rec.recommendedSpacing;
   const stemming = rec.recommendedStemming;
-  const benchHeight = (blast.drillHoles && blast.drillHoles.length > 0)
-    ? Math.max(...blast.drillHoles.map((h) => h.depthM)) - (blast.drillHoles[0]?.subdrillM || 0)
-    : (blast.parameters.benchHeight || 10.0);
-  const subdrill = blast.drillHoles?.[0]?.subdrillM || blast.parameters.subdrill || 1.0;
+  const benchHeight = blast.parameters.benchHeight;
+  const subdrill = blast.parameters.subdrill ?? 1;
   const depth = benchHeight + subdrill;
-  const dia = blast.drillHoles?.[0]?.diameterMm || blast.parameters.holeDiameter || 89;
+  const dia = blast.parameters.holeDiameter;
   const rockType = blast.rockMass.rockType || 'Granodiorite';
   const ucs = blast.rockMass.ucsMPa || 120;
   const density = blast.rockMass.density || 2.68;
@@ -1144,13 +1143,7 @@ export function downloadOptimizedNextBlastExcel(
   const numRows = 4;
   const holesPerRow = Math.ceil(totalHoles / numRows);
 
-  // Linear charge density (kg/m of hole)
-  const holeRadiusM = (dia / 2) / 1000;
-  const holeVolumePerM = Math.PI * Math.pow(holeRadiusM, 2);
-  const expDensity = 0.85; // ANFO kg/L
-  const chargePerM = holeVolumePerM * 1000 * expDensity;
-  const chargeLength = Math.max(0.5, depth - stemming);
-  const totalChargeKg = parseFloat((chargeLength * chargePerM).toFixed(1));
+  const totalChargeKg = parseFloat(holeLoad(blast.parameters, burden, spacing, rec.recommendedPowderFactor).chargeKg.toFixed(1));
   const toeChargeKg = parseFloat((totalChargeKg * 0.35).toFixed(1));
   const colChargeKg = parseFloat((totalChargeKg - toeChargeKg).toFixed(1));
   const powderFactor = parseFloat((totalChargeKg / (burden * spacing * benchHeight)).toFixed(2));

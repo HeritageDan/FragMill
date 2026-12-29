@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect } from 'react';
 import { db, getOrganisationProfile } from '../../db';
 import type {
@@ -216,7 +217,7 @@ export const ReportsListView: React.FC<Props> = ({ language, onSelectAnalysis, o
 
   const handleDeleteAnalysis = async (an: GeoLabAnalysis, e: React.MouseEvent) => {
     e.stopPropagation();
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       language === 'fr'
         ? `Êtes-vous sûr de vouloir supprimer définitivement l'essai ${an.reportNumber} ? Cette action est irréversible.`
         : `Are you sure you want to permanently delete test ${an.reportNumber}? This action cannot be undone.`

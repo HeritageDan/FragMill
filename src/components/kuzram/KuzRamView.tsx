@@ -687,12 +687,22 @@ export const KuzRamView: React.FC<KuzRamViewProps> = ({
                 </div>
                 <div className="flex justify-between py-1.5 bg-blue-100/60 px-2 rounded font-bold text-blue-950">
                   <span>{t('predictedP80Outcome', lang)}</span>
-                  <span>{advisorResult.predictedP80Mm} mm [CI: {advisorResult.predictedP80CI[0]}-{advisorResult.predictedP80CI[1]}]</span>
+                  <span>{advisorResult.predictedP80Mm} mm</span>
                 </div>
               </div>
 
+              {advisorResult.achievable !== true && (
+                <p role="alert" className="p-3 rounded-lg bg-red-50 border border-red-300 text-red-800 text-xs font-bold">
+                  {lang === 'fr'
+                    ? 'Cible non atteignable (ou résultat à recalculer). Ne pas forer ce plan : revoir la cible, la hauteur de gradin ou les limites.'
+                    : 'Target not achievable (or result needs recalculating). Do not drill this: review the target, bench height or limits.'}
+                </p>
+              )}
+
               {/* Action to download ready-to-drill optimized Excel file */}
               <button
+                disabled={advisorResult.achievable !== true}
+                style={advisorResult.achievable !== true ? { opacity: 0.4 } : undefined}
                 onClick={() => downloadOptimizedNextBlastExcel(selectedBlast, advisorResult, lang)}
                 className="w-full mt-3 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow transition cursor-pointer"
                 title={lang === 'fr' ? 'Générer et télécharger la grille de foration Excel optimisée pour le prochain tir' : 'Generate and download optimized Excel drill plan for the next blast'}

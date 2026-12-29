@@ -87,3 +87,76 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
+
+/* Readability: no text below 12px */
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 0.75rem !important; }
+@media (max-width: 640px) {
+  header button { white-space: nowrap; }
+  input, select, textarea { font-size: 16px !important; max-width: 100%; }
+  table { display: block; overflow-x: auto; }
+}
+
+/* One primary button colour; red stays for destructive actions */
+button.bg-emerald-500, button.bg-emerald-500:hover,
+button.bg-emerald-600, button.bg-emerald-600:hover,
+button.bg-emerald-700, button.bg-emerald-700:hover,
+button.bg-orange-500, button.bg-orange-500:hover,
+button.bg-orange-600, button.bg-orange-600:hover,
+button.bg-orange-700, button.bg-orange-700:hover,
+button.bg-indigo-500, button.bg-indigo-500:hover,
+button.bg-indigo-600, button.bg-indigo-600:hover,
+button.bg-indigo-700, button.bg-indigo-700:hover,
+button.bg-purple-500, button.bg-purple-500:hover,
+button.bg-purple-600, button.bg-purple-600:hover,
+button.bg-purple-700, button.bg-purple-700:hover,
+button.bg-violet-500, button.bg-violet-500:hover,
+button.bg-violet-600, button.bg-violet-600:hover,
+button.bg-violet-700, button.bg-violet-700:hover,
+button.bg-amber-500, button.bg-amber-500:hover,
+button.bg-amber-600, button.bg-amber-600:hover,
+button.bg-amber-700, button.bg-amber-700:hover,
+button.bg-teal-500, button.bg-teal-500:hover,
+button.bg-teal-600, button.bg-teal-600:hover,
+button.bg-teal-700, button.bg-teal-700:hover,
+button.bg-gradient-to-r { background: #2563eb !important; color: #fff !important; border-color: transparent !important; }
+
+.app-confirm { margin: auto; max-width: 26rem; width: calc(100% - 32px); padding: 20px; border: 0; border-radius: 14px; background: #fff; color: #0f172a; font-size: 14px; }
+.app-confirm::backdrop { background: rgb(15 23 42 / .6); }
+.app-confirm p { white-space: pre-line; margin-bottom: 16px; }
+.app-confirm div { display: flex; justify-content: flex-end; gap: 8px; }
+.app-confirm button { padding: 8px 16px; border-radius: 8px; background: #e2e8f0; font-weight: 600; }
+.app-confirm button[value="yes"] { background: #2563eb; color: #fff; }
+
+/* Geolab follows the same light theme as Fragmill (dark mode keeps its dark styling) */
+body:not(.dark) .geolab-root { background: #f1f5f9; color: #0f172a; }
+body:not(.dark) .geolab-root > :not(header) .bg-slate-900\/40, body:not(.dark) .geolab-root > :not(header).bg-slate-900\/40,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-900\/80, body:not(.dark) .geolab-root > :not(header).bg-slate-900\/80,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-900\/90, body:not(.dark) .geolab-root > :not(header).bg-slate-900\/90,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-900, body:not(.dark) .geolab-root > :not(header).bg-slate-900,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-900\/60, body:not(.dark) .geolab-root > :not(header).bg-slate-900\/60 { background-color: #fff; }
+body:not(.dark) .geolab-root > :not(header) .bg-slate-950\/50,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-950\/40,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-800,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-950\/60,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-800\/80,
+body:not(.dark) .geolab-root > :not(header) .bg-slate-950 { background-color: #f1f5f9; }
+body:not(.dark) .geolab-root > :not(header) .text-white,
+body:not(.dark) .geolab-root > :not(header) .text-slate-100,
+body:not(.dark) .geolab-root > :not(header) .text-slate-200,
+body:not(.dark) .geolab-root > :not(header) .text-slate-300 { color: #1e293b; }
+body:not(.dark) .geolab-root > :not(header) .text-slate-400 { color: #475569; }
+body:not(.dark) .geolab-root > :not(header) .border-slate-700,
+body:not(.dark) .geolab-root > :not(header) .border-slate-800 { border-color: #e2e8f0; }
+body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-red-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-red-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-rose-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-rose-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-emerald-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-emerald-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-orange-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-orange-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-indigo-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-indigo-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-purple-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-purple-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-violet-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-violet-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-amber-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-amber-6"] .text-white,
+body:not(.dark) .geolab-root > :not(header) [class*="bg-teal-6"].text-white, body:not(.dark) .geolab-root > :not(header) [class*="bg-teal-6"] .text-white { color: #fff; }
+.geolab-root nav button { flex-shrink: 0; white-space: nowrap; }
+body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-950"],
+body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-900"] { background-color: #eff6ff; }

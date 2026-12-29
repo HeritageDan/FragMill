@@ -1,3 +1,4 @@
+import { confirmDialog } from '../confirmDialog';
 import React, { useState, useEffect } from 'react';
 import { db, getOrganisationProfile } from '../../db';
 import type {
@@ -94,7 +95,7 @@ export const StudyReportsListView: React.FC<Props> = ({
 
   const handleDelete = async (studyId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const confirmed = window.confirm(
+    const confirmed = await confirmDialog(
       language === 'fr'
         ? 'Êtes-vous sûr de vouloir supprimer ce rapport d’étude ?'
         : 'Are you sure you want to delete this study report?'

@@ -95,13 +95,13 @@ export const ReportVaultModal: React.FC<ReportVaultModalProps> = ({
                   {isFr ? 'Générateur de Rapport Personnalisé' : 'Custom Engineering Report Builder'}
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                  {stagedCount}/{totalSections} {isFr ? 'Sections Prêtes' : 'Sections Staged'}
+                  {stagedCount}/{totalSections} {isFr ? 'ajoutées depuis les modules' : 'added from modules'}
                 </span>
               </div>
               <p className="text-xs text-slate-300">
                 {isFr
-                  ? `Tir ${blast.blastId} • Sélectionnez les sections à inclure dans le document PDF final`
-                  : `Blast ${blast.blastId} • Select the sections to bundle into your final PDF report`}
+                  ? `Tir ${blast.blastId} • Sélectionnez les sections à inclure dans le document Word final`
+                  : `Blast ${blast.blastId} • Select the sections to bundle into your final Word report`}
               </p>
             </div>
           </div>
@@ -154,7 +154,7 @@ export const ReportVaultModal: React.FC<ReportVaultModalProps> = ({
 
         {/* Sections List */}
         <div className="p-4 overflow-y-auto space-y-2 flex-1">
-          {availableKeys.map((key) => {
+          {availableKeys.map((key, i) => {
             const meta = REPORT_SECTIONS_REGISTRY[key];
             const entry = vaultState[key];
             const isStagedNow = !!entry && (entry.blastId === blast.id || entry.blastId === blast.blastId);
@@ -180,7 +180,7 @@ export const ReportVaultModal: React.FC<ReportVaultModalProps> = ({
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-extrabold text-xs text-slate-900">
-                        {isFr ? meta.titleFr : meta.titleEn}
+                        {i + 1}. {(isFr ? meta.titleFr : meta.titleEn).replace(/^\d+\.\s*/, '')}
                       </span>
                       {isStagedNow ? (
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 flex items-center gap-1">
