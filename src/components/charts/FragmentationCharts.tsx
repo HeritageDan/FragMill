@@ -482,6 +482,7 @@ export const CumulativeDistributionChart: React.FC<CumulativeChartProps> = ({
 
 // Mine-to-Mill Comminution Correlation Plot
 interface MineToMillScatterProps {
+  totalBlasts?: number;
   data: Array<{
     blastId: string;
     p80Mm: number;
@@ -499,6 +500,7 @@ export const MineToMillScatterPlot: React.FC<MineToMillScatterProps> = ({
   xLabel,
   yLabel,
   yUnit,
+  totalBlasts,
   lang = 'en',
 }) => {
   const width = 480;
@@ -597,8 +599,8 @@ export const MineToMillScatterPlot: React.FC<MineToMillScatterProps> = ({
       {data.length < 8 && (
         <div className="mt-2 p-1.5 bg-amber-50 border border-amber-200 rounded text-[11px] text-amber-800 text-center font-medium">
           {isFr
-            ? `⚠️ Indicatif uniquement ; échantillon trop réduit pour conclusions fermes (N = ${data.length} < 8 tirs).`
-            : `⚠️ Indicative only; sample size too small for firm conclusions (N = ${data.length} < 8 blasts).`}
+            ? `⚠️ Indicatif uniquement ; échantillon trop réduit pour conclusions fermes (${data.length} tirs exploitables sur ${totalBlasts ?? data.length} : données d’usine et P80 mesuré requis ; 8 minimum).`
+            : `⚠️ Indicative only; sample size too small for firm conclusions (${data.length} usable of ${totalBlasts ?? data.length} blasts: each needs plant data and a measured P80; 8 minimum).`}
         </div>
       )}
     </div>

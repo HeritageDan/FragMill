@@ -1,3 +1,4 @@
+import { DecisionView } from './DecisionView';
 import React, { useState, useEffect } from 'react';
 import type { Blast, MillBatch } from '../../types';
 import { computeMillKPIs } from '../../services/minetomill';
@@ -278,8 +279,8 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
 
   for (const b of blasts) {
     const mb = b.millBatch;
-    const p80 = b.images[0]?.segmentationRuns?.[0]?.metrics?.p80 || (b.blastId === 'BL-2026-001' ? 285 : b.blastId === 'BL-2026-002' ? 195 : 142);
-    if (mb) {
+    const p80 = b.images.find((im) => im.segmentationRuns?.[0]?.metrics?.p80)?.segmentationRuns?.[0]?.metrics?.p80;
+    if (mb && p80) {
       scatterEnergyData.push({
         blastId: b.blastId,
         p80Mm: p80,
@@ -318,6 +319,11 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
 
   return (
     <div className="space-y-6">
+      {selectedBlast && (
+        <DecisionView key={selectedBlast.id} blast={selectedBlast} totalBlasts={blasts.length} plantBlasts={blasts.filter((b) => b.millBatch).length} lang={lang} />
+      )}
+      <details className="space-y-6">
+      <summary className="cursor-pointer font-semibold text-slate-700 py-2">{lang === 'fr' ? 'Étape 3 : voir l’ingénierie et saisir les données d’usine' : 'Step 3: show the engineering and enter plant data'}</summary>
       {/* Top Banner */}
       <div className="flex flex-wrap justify-between items-center bg-white p-4 rounded-2xl border border-slate-200 shadow-xs gap-3">
         <div className="flex items-center gap-3">
@@ -364,7 +370,7 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
             ))}
           </select>
 
-          <SendToReportButton
+          <SendToReportButton lang={lang}
             sectionKey="minetomill"
             project={project}
             site={site}
@@ -645,7 +651,7 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
 
         {/* Right Column (7 cols): Comminution & Recovery Correlation Plots */}
         <div className="lg:col-span-7 space-y-4">
-          <MineToMillScatterPlot
+          <MineToMillScatterPlot totalBlasts={blasts.length}
             data={scatterEnergyData}
             xLabel={lang === 'fr' ? 'Fragmentation P80' : 'P80 Fragmentation'}
             yLabel={lang === 'fr' ? 'Énergie Spécifique Totale de Comminution' : 'Total Comminution Specific Energy'}
@@ -654,14 +660,14 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <MineToMillScatterPlot
+            <MineToMillScatterPlot totalBlasts={blasts.length}
               data={scatterThroughputData}
               xLabel={lang === 'fr' ? 'Fragmentation P80' : 'P80 Fragmentation'}
               yLabel={lang === 'fr' ? 'Débit de Broyage de l’Usine' : 'Milling Plant Throughput'}
               yUnit="t/h"
               lang={lang}
             />
-            <MineToMillScatterPlot
+            <MineToMillScatterPlot totalBlasts={blasts.length}
               data={scatterRecoveryData}
               xLabel={lang === 'fr' ? 'Fragmentation P80' : 'P80 Fragmentation'}
               yLabel={lang === 'fr' ? 'Taux de Récupération d’Or' : 'Gold Recovery Rate'}
@@ -965,6 +971,7 @@ export const MineToMillView: React.FC<MineToMillViewProps> = ({
           </div>
         </div>
       </div>
+      </details>
     </div>
   );
 };
