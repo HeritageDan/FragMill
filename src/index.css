@@ -96,29 +96,40 @@
   table { display: block; overflow-x: auto; }
 }
 
-/* One primary button colour; red stays for destructive actions */
-button.bg-emerald-500, button.bg-emerald-500:hover,
-button.bg-emerald-600, button.bg-emerald-600:hover,
-button.bg-emerald-700, button.bg-emerald-700:hover,
-button.bg-orange-500, button.bg-orange-500:hover,
-button.bg-orange-600, button.bg-orange-600:hover,
-button.bg-orange-700, button.bg-orange-700:hover,
-button.bg-indigo-500, button.bg-indigo-500:hover,
-button.bg-indigo-600, button.bg-indigo-600:hover,
-button.bg-indigo-700, button.bg-indigo-700:hover,
-button.bg-purple-500, button.bg-purple-500:hover,
-button.bg-purple-600, button.bg-purple-600:hover,
-button.bg-purple-700, button.bg-purple-700:hover,
-button.bg-violet-500, button.bg-violet-500:hover,
-button.bg-violet-600, button.bg-violet-600:hover,
-button.bg-violet-700, button.bg-violet-700:hover,
-button.bg-amber-500, button.bg-amber-500:hover,
-button.bg-amber-600, button.bg-amber-600:hover,
-button.bg-amber-700, button.bg-amber-700:hover,
-button.bg-teal-500, button.bg-teal-500:hover,
-button.bg-teal-600, button.bg-teal-600:hover,
-button.bg-teal-700, button.bg-teal-700:hover,
-button.bg-gradient-to-r { background: #2563eb !important; color: #fff !important; border-color: transparent !important; }
+/* Secondary actions are quiet; blue is reserved for the primary action */
+body:not(.dark) main button.bg-emerald-500,
+body:not(.dark) main button.bg-emerald-600,
+body:not(.dark) main button.bg-emerald-700,
+body:not(.dark) main button.bg-emerald-800,
+body:not(.dark) main button.bg-orange-500,
+body:not(.dark) main button.bg-orange-600,
+body:not(.dark) main button.bg-orange-700,
+body:not(.dark) main button.bg-orange-800,
+body:not(.dark) main button.bg-indigo-500,
+body:not(.dark) main button.bg-indigo-600,
+body:not(.dark) main button.bg-indigo-700,
+body:not(.dark) main button.bg-indigo-800,
+body:not(.dark) main button.bg-purple-500,
+body:not(.dark) main button.bg-purple-600,
+body:not(.dark) main button.bg-purple-700,
+body:not(.dark) main button.bg-purple-800,
+body:not(.dark) main button.bg-violet-500,
+body:not(.dark) main button.bg-violet-600,
+body:not(.dark) main button.bg-violet-700,
+body:not(.dark) main button.bg-violet-800,
+body:not(.dark) main button.bg-amber-500,
+body:not(.dark) main button.bg-amber-600,
+body:not(.dark) main button.bg-amber-700,
+body:not(.dark) main button.bg-amber-800,
+body:not(.dark) main button.bg-teal-500,
+body:not(.dark) main button.bg-teal-600,
+body:not(.dark) main button.bg-teal-700,
+body:not(.dark) main button.bg-teal-800,
+body:not(.dark) main button.bg-slate-500,
+body:not(.dark) main button.bg-slate-600,
+body:not(.dark) main button.bg-slate-700,
+body:not(.dark) main button.bg-slate-800 { background: #fff !important; color: #334155 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+main button.bg-gradient-to-r { background: #1d4ed8 !important; color: #fff !important; }
 
 .app-confirm { margin: auto; max-width: 26rem; width: calc(100% - 32px); padding: 20px; border: 0; border-radius: 14px; background: #fff; color: #0f172a; font-size: 14px; }
 .app-confirm::backdrop { background: rgb(15 23 42 / .6); }
@@ -160,3 +171,24 @@ body:not(.dark) .geolab-root > :not(header) [class*="bg-teal-6"].text-white, bod
 .geolab-root nav button { flex-shrink: 0; white-space: nowrap; }
 body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-950"],
 body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-900"] { background-color: #eff6ff; }
+
+/* App navigation: tabs on desktop, bottom bar on phones */
+.app-nav { display: flex; justify-content: center; gap: 4px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.app-nav button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #64748b; border-bottom: 2px solid transparent; }
+.app-nav button[aria-current] { color: #1d4ed8; border-bottom-color: #1d4ed8; }
+@media (max-width: 767px) {
+  .app-nav { position: fixed; inset: auto 0 0 0; z-index: 40; justify-content: space-around; border-top: 1px solid #e2e8f0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .app-nav button { flex: 1; flex-direction: column; gap: 2px; padding: 8px 2px; font-size: 0.75rem; border: 0; }
+  body { padding-bottom: 68px; }
+  main button { min-height: 40px; }
+}
+.dark .app-header, .dark .app-nav { background: #0f172a; color: #f8fafc; border-color: #1e293b; }
+
+@media (max-width: 767px) {
+  .app-header select { width: 11rem; }
+  .blast-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .blast-actions > * { justify-content: center; text-align: center; min-height: 44px; }
+  .sub-tabs { flex-wrap: nowrap !important; overflow-x: auto; }
+  .sub-tabs > * { flex-shrink: 0; white-space: nowrap; }
+  main, main * { min-width: 0; }
+}

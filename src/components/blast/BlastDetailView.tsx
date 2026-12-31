@@ -1012,7 +1012,7 @@ export const BlastDetailView: React.FC<BlastDetailViewProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="blast-actions flex flex-wrap items-center gap-2">
           {/* Add photo button */}
           <label className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition">
             <ImagePlus className="w-3.5 h-3.5 text-blue-600" />

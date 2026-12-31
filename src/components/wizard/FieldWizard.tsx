@@ -221,12 +221,12 @@ export const FieldWizard: React.FC<FieldWizardProps> = ({
   return (
     <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
       {/* 5-Step Progress Stepper */}
-      <div className="bg-slate-900 px-6 py-4 text-white">
+      <div className="bg-white border-b border-slate-200 px-6 py-4 text-slate-700">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
             {t('wizard', lang)}
           </span>
-          <span className="text-xs text-slate-300 font-medium">
+          <span className="text-xs text-slate-500 font-medium">
             {lang === 'fr' ? `Étape ${step} sur 5` : `Step ${step} of 5`}
           </span>
         </div>

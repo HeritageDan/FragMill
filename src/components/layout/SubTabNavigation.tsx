@@ -21,7 +21,7 @@ export function SubTabNavigation<T extends string = string>({
   className = '',
 }: SubTabNavigationProps<T>) {
   return (
-    <div className={`flex flex-wrap items-center gap-1.5 border-b border-slate-200 bg-white px-3 py-2 rounded-xl shadow-xs ${className}`}>
+    <div className={`sub-tabs flex flex-wrap items-center gap-1.5 border-b border-slate-200 bg-white px-3 py-2 rounded-xl shadow-xs ${className}`}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
