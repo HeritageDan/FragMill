@@ -79,7 +79,7 @@ export const SendToReportButton: React.FC<SendToReportButtonProps> = ({
   };
 
   return (
-    <div className={`relative inline-flex items-center rounded-xl shadow-xs ${className}`}>
+    <div className={`split-btn relative inline-flex items-center rounded-xl shadow-xs ${className}`}>
       {/* Primary Action: Stage to Report */}
       <button
         onClick={handleStage}

@@ -180,7 +180,7 @@ body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-900"] { background-
   .app-nav { position: fixed; inset: auto 0 0 0; z-index: 40; justify-content: space-around; border-top: 1px solid #e2e8f0; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .app-nav button { flex: 1; flex-direction: column; gap: 2px; padding: 8px 2px; font-size: 0.75rem; border: 0; }
   body { padding-bottom: 68px; }
-  main button { min-height: 40px; }
+  main button { min-height: 36px; }
 }
 .dark .app-header, .dark .app-nav { background: #0f172a; color: #f8fafc; border-color: #1e293b; }
 
@@ -193,7 +193,7 @@ body:not(.dark) .geolab-root > :not(header) [class*="bg-blue-900"] { background-
   .blast-actions > * { justify-content: center; text-align: center; min-height: 44px; }
   .sub-tabs { flex-wrap: nowrap !important; overflow-x: auto; }
   .sub-tabs > * { flex-shrink: 0; white-space: nowrap; }
-  main, main * { min-width: 0; }
+  main, main > * { min-width: 0; }
 }
 
 /* Dark mode: readable text and surfaces everywhere */
@@ -350,3 +350,18 @@ body.dark select,
 body.dark textarea { border-color: #334155 !important; }
 body.dark .app-nav button[aria-current] { color: #93c5fd; border-bottom-color: #93c5fd; }
 body.dark .text-slate-950[class*="bg-amber-"] { color: #020617 !important; }
+
+/* Phones: button rows wrap instead of squeezing each button */
+@media (max-width: 767px) {
+  main div:has(> button ~ button):not(.sub-tabs):not(.app-nav):not(.blast-actions),
+  main div:has(> div > button):is(.flex):not(.flex-col) { flex-wrap: wrap; row-gap: 8px; }
+  main .flex > button, main .flex > div:has(> button) { flex-shrink: 0; max-width: 100%; }
+  main button, main label.cursor-pointer { font-size: 0.8125rem !important; line-height: 1.25 !important; padding-left: 12px; padding-right: 12px; }
+  main .grid > button { min-width: 0; padding-left: 6px; padding-right: 6px; overflow-wrap: anywhere; }
+  main div.grid:has(> button ~ button):is(.grid-cols-3, .grid-cols-4, .grid-cols-5) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  main div:has(> select):is(.flex) { flex-wrap: wrap; max-width: 100%; }
+  main select { min-width: 0; max-width: 100%; }
+}
+.split-btn, .split-btn div { flex-wrap: nowrap !important; }
